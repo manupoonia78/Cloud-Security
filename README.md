@@ -1,30 +1,68 @@
-# Cloud-Security
+<!-- README crafted with an animated SVG kit: pure SVG + CSS, no JavaScript, so it renders on GitHub. -->
+<div align="center">
 
-This project provides AES security to the documents along with an option for data users to searcha nd download required files.
+<a href="https://manupoonia78.github.io/#Cloud-Security"><img src=".github/assets/banner.svg" width="100%" alt="Cloud Security: Encrypted cloud storage with keyword search and access control."></a>
 
+<br>
 
-# Data Owners
-  Data owners have the permission to sign up and they will be given a unique identity code using ehich they can login.
-  After logging in into the cloud system, they can uplaod documnents along with certain keywords, so that when the 
-  data uses search using those keywords their files should appear on the result section.
+  <a href="#-quick-start"><img src=".github/assets/btn-start.svg" height="48" alt="Run it"></a>
+  <a href="#-how-it-works"><img src=".github/assets/btn-how.svg" height="48" alt="Roles"></a>
 
+<br><br>
 
+<img src="https://img.shields.io/github/languages/top/manupoonia78/Cloud-Security?style=flat-square&color=60A5FA&labelColor=0B1118" alt="Top language">
+<img src="https://img.shields.io/github/last-commit/manupoonia78/Cloud-Security?style=flat-square&color=60A5FA&labelColor=0B1118" alt="Last commit">
+<img src="https://img.shields.io/github/stars/manupoonia78/Cloud-Security?style=flat-square&color=60A5FA&labelColor=0B1118" alt="Stars">
+<img src="https://img.shields.io/github/license/manupoonia78/Cloud-Security?style=flat-square&color=60A5FA&labelColor=0B1118" alt="License">
 
-# Data User
-  Data User have the permission to sign up and log in similar to data owner, they can search for keywords in GUI and according to the result they can they can put out a request to acess the file.
+</div>
 
+<h3 align="center">Cloud storage where every file is AES-encrypted by the admin, found by keyword, and released only on approval.</h3>
 
-# Cloud Admin
-  All the files and requests are managed by cloud admin.
-  Whenever a data owner uplaods a document, the cloud admin encrypts the same file using AES and stores it in the cloud storage.
+## 🧭 How it works
 
-  Cloud admin oversees all the file requests by data users and can choose to approve or disapprove the request.
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0B1118','primaryTextColor':'#F0F6FC','primaryBorderColor':'#60A5FA','secondaryColor':'#111A24','tertiaryColor':'#0B1118','lineColor':'#34D399','textColor':'#8B949E','fontFamily':'ui-monospace,SFMono-Regular,Menlo,monospace','fontSize':'14px','clusterBkg':'#0B111800','clusterBorder':'#60A5FA','edgeLabelBackground':'#0B1118'}}}%%
+sequenceDiagram
+  participant O as Data Owner
+  participant A as Cloud Admin
+  participant S as Encrypted storage
+  participant U as Data User
+  O->>A: upload document + keywords
+  A->>S: encrypt with AES, store
+  U->>A: search by keyword
+  A-->>U: matching files (still encrypted)
+  U->>A: request access
+  A->>A: approve or deny
+  A-->>U: decrypted file (if approved)
+```
 
-  
-# To Run the Data User and Data Owner GUI 
-   Run index.java
+| Role | Can |
+|---|---|
+| **Data Owner** | Sign up and get a unique identity code; log in; upload documents tagged with keywords |
+| **Data User** | Sign up and log in; search by keyword; request access to a file |
+| **Cloud Admin** | Encrypt every upload with AES; store it; review and approve or deny access requests |
 
-# To Run the cloud admin GUI 
-   Run cloud_login.java
+## 🚀 Quick start
 
+A Java Swing desktop app backed by MySQL (JDBC).
 
+1. Open the project in NetBeans or IntelliJ and add the MySQL JDBC driver.
+2. Create the MySQL database the app expects and update the connection strings in `src/Idbased`.
+3. Run **`index.java`** for the Data Owner / Data User interface.
+4. Run **`cloud_login.java`** for the Cloud Admin interface.
+
+The `Cloudme/` folder holds sample documents and the server-side store used in the demo.
+
+**Stack:** Java · Swing · AES (`javax.crypto`) · MySQL. **License:** [Apache 2.0](LICENSE).
+
+---
+
+<div align="center">
+
+<a href="https://manupoonia78.github.io/"><img src=".github/assets/btn-portfolio.svg" height="48" alt="Interactive portfolio"></a>
+<a href="https://github.com/manupoonia78"><img src=".github/assets/btn-more.svg" height="48" alt="More projects"></a>
+
+<sub>Made by <a href="https://github.com/manupoonia78">Manu</a>. Explore every project in the <a href="https://manupoonia78.github.io/">interactive portfolio</a>.</sub>
+
+</div>
